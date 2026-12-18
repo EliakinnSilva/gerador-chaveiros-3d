@@ -388,6 +388,7 @@
   }
   .dl-sec:hover{border-color:var(--accent);color:var(--accent)}
   .dl-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:10px 2px 0}
+  .color-pickers.single,.dl-row.single{grid-template-columns:1fr}
   .dl-note b{color:var(--ink)}
 
   textarea.batch{
@@ -464,7 +465,7 @@
     <div class="hero">
       <div class="hero-txt">
         <h1>Chaveiro com nome, do desenho <em>ao preço</em>.</h1>
-        <p>Digite o nome, escolha a fonte, o estilo e as cores, e baixe o arquivo pronto para imprimir em duas cores. Depois, calcule quanto custa cada peça — filamento, perdas, purgas da troca de cor e margem de lucro — para precificar a encomenda sem chute.</p>
+        <p>Digite o nome, escolha a fonte, o estilo e se o nome vai em relevo, em duas cores, ou vazado, recortado na peça numa cor só — e baixe o arquivo pronto para imprimir. Depois, calcule quanto custa cada peça — filamento, perdas, purgas da troca de cor e margem de lucro — para precificar a encomenda sem chute.</p>
         <div class="hero-ctas">
           <a class="cta-main" href="#gerador">Criar um chaveiro →</a>
           <a class="cta-sec" href="#precificacao">Calcular o preço</a>
@@ -472,7 +473,8 @@
         <ul class="hero-facts">
           <li><b>6</b> fontes</li>
           <li><b>6</b> estilos de base</li>
-          <li><b>STL</b> e <b>3MF</b> duas cores</li>
+          <li><b>relevo</b> ou <b>vazado</b></li>
+          <li><b>STL</b> e <b>3MF</b></li>
           <li>mesa por <b>impressora</b></li>
           <li>lote com <b>vários nomes</b></li>
         </ul>
@@ -489,6 +491,7 @@
         <h2>Gerador de chaveiros</h2>
         <p>Monte o chaveiro com a prévia 3D girando na tela e baixe o arquivo no tamanho exato que você definir.</p>
         <ul>
+          <li>Nome em relevo em duas cores ou vazado, recortado atravessando a peça</li>
           <li>Base contornada seguindo as letras, bolha, arredondado, cápsula, etiqueta ou oval</li>
           <li>Tamanho exato em mm, com furo para a argola e cores da base e do nome</li>
           <li>Impressora selecionável: mesa, quantos cabem por impressão e mesa pronta do lote</li>
@@ -517,7 +520,7 @@
       <h2>Como funciona</h2>
       <ol>
         <li><b>Desenhe no gerador</b>Nome, fonte, estilo, tamanho e cores, com a prévia e as medidas atualizando na hora — inclusive gramas e tempo por chaveiro e por mesa cheia.</li>
-        <li><b>Baixe e imprima</b>3MF com as duas cores separadas, ou STL para imprimir com pausa e troca de filamento na camada indicada.</li>
+        <li><b>Baixe e imprima</b>No relevo, 3MF com as duas cores separadas ou STL com pausa e troca de filamento na camada indicada. No vazado é uma cor só, sem pausa.</li>
         <li><b>Precifique</b>Puxe as gramas direto do gerador para a calculadora, some perda e purgas, e chegue no custo e no preço de venda por peça.</li>
       </ol>
     </section>
@@ -556,7 +559,7 @@
       </div>
       <div class="guide">
         <h3 id="guideTitle">Como imprimir em duas cores</h3>
-        <ol>
+        <ol id="guideList">
           <li>Abra o arquivo no <b id="guideSlicer">fatiador</b> (ou outro fatiador), camada de <b>0,2&nbsp;mm</b>.</li>
           <li>Imprima a base na primeira cor até <span class="mono" id="guideBase">2,0 mm</span>.</li>
           <li>Pause no início da <b>camada <span class="mono" id="guideLayer">11</span></b>, troque o filamento e continue: o nome sai na segunda cor.</li>
@@ -568,7 +571,7 @@
     <section class="controls-col" aria-label="Configurações do chaveiro">
       <div class="panel">
         <h2>Nome do chaveiro</h2>
-        <p class="sub">Digite o nome — ou toque num exemplo abaixo —, escolha a fonte e o estilo da base: contornado seguindo as letras, como os chaveiros de kit escolar, ou os formatos clássicos. A prévia e as medidas atualizam na hora.</p>
+        <p class="sub">Digite o nome — ou toque num exemplo abaixo —, escolha a fonte, o estilo da base e se o nome vai em relevo ou vazado. A prévia e as medidas atualizam na hora.</p>
         <input class="name-input" id="nameInput" type="text" value="" maxlength="18"
                autocomplete="off" autocapitalize="words" spellcheck="false"
                aria-label="Nome que vai no chaveiro" placeholder="Digite o nome">
@@ -596,6 +599,16 @@
           </button>
           <button type="button" data-shape="oval" aria-pressed="false">
             <span class="shape-ico ico-oval"><i></i></span>Oval<small>medalhão</small>
+          </button>
+        </div>
+
+        <span class="field-label">Nome na peça</span>
+        <div class="seg" id="modeSeg" role="group" aria-label="Nome em relevo ou vazado" style="grid-template-columns:1fr 1fr">
+          <button type="button" data-mode="relief" aria-pressed="true">
+            <svg class="shape-ico" viewBox="0 0 48 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 13.5h42"/><path d="M9 13.5V7c0-2.2 6.5-2.2 6.5 0v6.5M21.5 13.5V6c0-2.6 7-2.6 7 0v7.5M34.5 13.5V8c0-2 5.5-2 5.5 0v5.5"/></svg>Em relevo<small>letras levantadas, duas cores</small>
+          </button>
+          <button type="button" data-mode="cutout" aria-pressed="false">
+            <svg class="shape-ico" viewBox="0 0 48 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6 2.5h36a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3Zm6.5 3v5h2.6v-5h-2.6Zm7.5 0c-1.9 0-3.2 1.1-3.2 2.5s1.3 2.5 3.2 2.5 3.2-1.1 3.2-2.5-1.3-2.5-3.2-2.5Zm0 1.8c.7 0 1.2.3 1.2.7s-.5.7-1.2.7-1.2-.3-1.2-.7.5-.7 1.2-.7Zm8-1.8v5h2.6v-5H28Z"/></svg>Vazado<small>nome recortado, uma cor só</small>
           </button>
         </div>
 
@@ -647,7 +660,7 @@
             </div>
           </div>
           <div class="measure-row">
-            <div class="txt"><label for="numThick">Espessura total</label><span>Base + relevo do nome, no máximo 3 mm</span></div>
+            <div class="txt"><label for="numThick">Espessura total</label><span id="thickDesc">Base + relevo do nome, no máximo 3 mm</span></div>
             <div class="stepper">
               <input type="number" id="numThick" min="1.8" max="3" step="0.2" value="3" inputmode="decimal" aria-label="Espessura total em milímetros">
               <span class="unit">mm</span>
@@ -673,7 +686,7 @@
             </div>
           </div>
           <div class="measure-row">
-            <div class="txt"><label for="rgBase">Espessura da base</label><span>Parte da primeira cor</span></div>
+            <div class="txt"><label for="rgBase" id="baseLabel">Espessura da base</label><span id="baseDesc">Parte da primeira cor</span></div>
             <div class="stepper">
               <input type="number" id="rgBase" min="1.6" max="4" step="0.2" value="2.4" inputmode="decimal" aria-label="Espessura da base em milímetros">
               <span class="unit">mm</span>
@@ -683,7 +696,7 @@
               </div>
             </div>
           </div>
-          <div class="measure-row">
+          <div class="measure-row" id="reliefRow">
             <div class="txt"><label for="rgRelief">Relevo do nome</label><span>Altura das letras sobre a base</span></div>
             <div class="stepper">
               <input type="number" id="rgRelief" min="0.8" max="3" step="0.2" value="1.6" inputmode="decimal" aria-label="Relevo do nome em milímetros">
@@ -708,7 +721,7 @@
           </div>
         </div>
         <div class="measure-row" id="contourRow" style="display:none">
-          <div class="txt"><label for="rgContour">Contorno em volta das letras</label><span>Largura da base colorida ao redor do nome</span></div>
+          <div class="txt"><label for="rgContour">Contorno em volta das letras</label><span id="contourDesc">Largura da base colorida ao redor do nome</span></div>
           <div class="stepper">
             <input type="number" id="rgContour" min="1.4" max="6" step="0.2" value="2.2" inputmode="decimal" aria-label="Contorno em volta das letras em milímetros">
             <span class="unit">mm</span>
@@ -771,11 +784,11 @@
 
       <div class="panel">
         <h2>Cores do filamento</h2>
-        <p class="sub">A primeira cor é a base; a segunda é o nome. No 3MF elas já vão aplicadas.</p>
+        <p class="sub" id="colorsSub">A primeira cor é a base; a segunda é o nome. No 3MF elas já vão aplicadas.</p>
         <div class="presets" id="presets" role="group" aria-label="Combinações de cores prontas"></div>
-        <div class="color-pickers">
-          <label><input type="color" id="colBase" value="#1450c8"> Base</label>
-          <label><input type="color" id="colText" value="#f5f5f2"> Nome</label>
+        <div class="color-pickers" id="colorPickers">
+          <label><input type="color" id="colBase" value="#1450c8" aria-label="Cor da base"> <span id="colBaseTxt">Base</span></label>
+          <label id="colTextLabel"><input type="color" id="colText" value="#f5f5f2" aria-label="Cor do nome"> Nome</label>
         </div>
         <span class="field-label">Material</span>
         <div class="seg" id="matSeg" role="group" aria-label="Material" style="grid-template-columns:1fr 1fr">
@@ -789,12 +802,12 @@
         <p class="sub">Gerado na hora, direto no navegador — sem servidor, sem espera.</p>
         <div class="downloads">
           <button type="button" class="dl-main" id="dl3mf">⬇&nbsp; Baixar 3MF (duas cores)</button>
-          <div class="dl-row">
+          <div class="dl-row" id="dlRow">
             <button type="button" class="dl-sec" id="dlStl">⬇ STL único</button>
             <button type="button" class="dl-sec" id="dlStlZip">⬇ STLs separados (ZIP)</button>
           </div>
         </div>
-        <p class="dl-note"><b>3MF</b> é o formato que você tinha esquecido: guarda base e nome como peças separadas, cada uma com sua cor. <b>STL único</b> serve para imprimir com a pausa e troca de filamento. <b>STLs separados</b> são para quem prefere montar as cores no fatiador.</p>
+        <p class="dl-note" id="dlNote"><b>3MF</b> é o formato que você tinha esquecido: guarda base e nome como peças separadas, cada uma com sua cor. <b>STL único</b> serve para imprimir com a pausa e troca de filamento. <b>STLs separados</b> são para quem prefere montar as cores no fatiador.</p>
         <div class="status" id="dlStatus" role="status"></div>
       </div>
 
@@ -3421,29 +3434,10 @@ function chaikinClosed(pts,iters){
   }
   return pts;
 }
-/* tShapes: letras já nas coordenadas da peça. o: {r,blur,holeC,discR,neckTo}
-   Devolve os contornos externos da base (sem furos internos: o miolo
-   do "o" mostra a cor da base, como nos chaveiros da referência). */
-function contourBase(tShapes,o){
-  var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
-  tShapes.forEach(function(s){
-    [s.outer].concat(s.holes).forEach(function(poly){
-      poly.forEach(function(p){
-        if(p[0]<minX)minX=p[0];if(p[0]>maxX)maxX=p[0];
-        if(p[1]<minY)minY=p[1];if(p[1]>maxY)maxY=p[1];
-      });
-    });
-  });
-  if(o.holeC){
-    minX=Math.min(minX,o.holeC[0]-o.discR);maxX=Math.max(maxX,o.holeC[0]+o.discR);
-    minY=Math.min(minY,o.holeC[1]-o.discR);maxY=Math.max(maxY,o.holeC[1]+o.discR);
-  }
-  var bound=o.r+o.blur+2.5;
-  var x0=minX-bound,y0=minY-bound;
-  var spanX=(maxX-minX)+2*bound,spanY=(maxY-minY)+2*bound;
-  var cell=Math.max(0.18,Math.max(spanX,spanY)/480);
-  while((spanX/cell)*(spanY/cell)>280000)cell*=1.15;
-  var W=Math.ceil(spanX/cell)+1,H=Math.ceil(spanY/cell)+1;
+/* grade de pixels para as operações de forma (base contornada e
+   nome vazado): pintar polígonos, carimbar cápsulas e o campo de
+   distância com sinal (negativo dentro da forma, positivo fora) */
+function makeRaster(x0,y0,cell,W,H){
   var mask=new Uint8Array(W*H);
   function fillPoly(poly,val){
     var lo=Infinity,hi=-Infinity;
@@ -3477,77 +3471,24 @@ function contourBase(tShapes,o){
       if(ex*ex+ey*ey<=rad*rad)mask[j*W+i]=1;
     }
   }
-  tShapes.forEach(function(s){
-    fillPoly(s.outer,1);
-    s.holes.forEach(function(h){fillPoly(h,0);});
-  });
-  if(o.holeC){
-    /* orelhinha da argola: disco + pescoço até a primeira letra.
-       Depois de engordar pelo contorno, sobra parede em volta do furo. */
-    stampCapsule(o.holeC[0],o.holeC[1],o.holeC[0],o.holeC[1],o.discR);
-    if(o.neckTo)stampCapsule(o.holeC[0],o.holeC[1],o.neckTo[0],o.neckTo[1],
-      Math.max(0.8,o.discR*0.72));
-  }
-  var F=null;
-  function computeField(){
-    var cap=(o.r+3.4+o.blur)/cell;
+  function signedField(capMm,blurMm){
+    var cap=capMm/cell;
     var dOut=chamferDist(mask,W,H,1,cap),dIn=chamferDist(mask,W,H,0,cap);
-    F=new Float32Array(W*H);
+    var F=new Float32Array(W*H);
     for(var i=0;i<W*H;i++)F[i]=(dOut[i]-dIn[i])*cell;
-    if(o.blur>0.05){
-      var rad=Math.max(1,Math.round(o.blur/cell));
+    if(blurMm>0.05){
+      var rad=Math.max(1,Math.round(blurMm/cell));
       blurField(F,W,H,rad);blurField(F,W,H,rad);
     }
+    return F;
   }
-  computeField();
-  var minAreaCells=Math.max(20,1.2/(cell*cell));
-  function significant(iso){
-    var bin=new Uint8Array(W*H);
-    for(var i=0;i<W*H;i++)bin[i]=F[i]<=iso?1:0;
-    var lab=labelComponents(bin,W,H);
-    var sig=[];
-    lab.areas.forEach(function(a,id){if(a>=minAreaCells)sig.push(id);});
-    return {bin:bin,labels:lab.labels,areas:lab.areas,sig:sig};
-  }
-  /* peça única: se sobrar ilha (pingo do i, acento, segundo nome),
-     engorda um pouco o contorno; se ainda assim não unir, liga com
-     uma ponte fina escondida atrás das letras */
-  var iso=o.r,info=significant(iso);
-  while(info.sig.length>1&&iso<o.r+2.2){iso+=0.25;info=significant(iso);}
-  var bridges=0;
-  while(info.sig.length>1&&bridges<5){
-    bridges++;
-    var main=info.sig[0];
-    info.sig.forEach(function(id){if(info.areas[id]>info.areas[main])main=id;});
-    var other=info.sig.filter(function(id){return id!==main;})[0];
-    function boundary(id){
-      var pts=[];
-      for(var j=0;j<H;j++)for(var i=0;i<W;i++){
-        var idx=j*W+i;
-        if(info.labels[idx]!==id)continue;
-        if(i===0||j===0||i===W-1||j===H-1||
-           info.labels[idx-1]!==id||info.labels[idx+1]!==id||
-           info.labels[idx-W]!==id||info.labels[idx+W]!==id)
-          pts.push([x0+i*cell,y0+j*cell]);
-      }
-      var stride=Math.max(1,Math.ceil(pts.length/320)),out=[];
-      for(var k=0;k<pts.length;k+=stride)out.push(pts[k]);
-      return out;
-    }
-    var pa=boundary(main),pb=boundary(other),best=null,bestD=Infinity;
-    pa.forEach(function(a){pb.forEach(function(b){
-      var dx=a[0]-b[0],dy=a[1]-b[1],d=dx*dx+dy*dy;
-      if(d<bestD){bestD=d;best=[a,b];}
-    });});
-    if(!best)break;
-    stampCapsule(best[0][0],best[0][1],best[1][0],best[1][1],1.15);
-    computeField();
-    iso=o.r;info=significant(iso);
-    while(info.sig.length>1&&iso<o.r+2.2){iso+=0.25;info=significant(iso);}
-  }
-  /* marching squares no campo de distância. Cada cruzamento é
-     identificado pela aresta da grade (não pela coordenada), para
-     os dois quadrados vizinhos compartilharem o mesmo ponto. */
+  return {mask:mask,fillPoly:fillPoly,stampCapsule:stampCapsule,signedField:signedField};
+}
+/* marching squares no campo F, no nível iso: devolve os contornos
+   fechados (externos e furos). Cada cruzamento é identificado pela
+   aresta da grade (não pela coordenada), para os dois quadrados
+   vizinhos compartilharem o mesmo ponto. */
+function fieldLoops(F,W,H,x0,y0,cell,iso){
   var points=[],adj=[];
   var hCount=H*(W-1),edgePoint=new Int32Array(hCount+W*(H-1));
   for(var e0=0;e0<edgePoint.length;e0++)edgePoint[e0]=-1;
@@ -3616,6 +3557,94 @@ function contourBase(tShapes,o){
       if(cur===s0&&loop.length>8)loops.push(loop);
     }
   }
+  return loops;
+}
+/* tShapes: letras já nas coordenadas da peça. o: {r,blur,holeC,discR,neckTo}
+   Devolve os contornos externos da base (sem furos internos: o miolo
+   do "o" mostra a cor da base, como nos chaveiros da referência). */
+function contourBase(tShapes,o){
+  var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  tShapes.forEach(function(s){
+    [s.outer].concat(s.holes).forEach(function(poly){
+      poly.forEach(function(p){
+        if(p[0]<minX)minX=p[0];if(p[0]>maxX)maxX=p[0];
+        if(p[1]<minY)minY=p[1];if(p[1]>maxY)maxY=p[1];
+      });
+    });
+  });
+  if(o.holeC){
+    minX=Math.min(minX,o.holeC[0]-o.discR);maxX=Math.max(maxX,o.holeC[0]+o.discR);
+    minY=Math.min(minY,o.holeC[1]-o.discR);maxY=Math.max(maxY,o.holeC[1]+o.discR);
+  }
+  var bound=o.r+o.blur+2.5;
+  var x0=minX-bound,y0=minY-bound;
+  var spanX=(maxX-minX)+2*bound,spanY=(maxY-minY)+2*bound;
+  var cell=Math.max(0.18,Math.max(spanX,spanY)/480);
+  while((spanX/cell)*(spanY/cell)>280000)cell*=1.15;
+  var W=Math.ceil(spanX/cell)+1,H=Math.ceil(spanY/cell)+1;
+  var raster=makeRaster(x0,y0,cell,W,H);
+  tShapes.forEach(function(s){
+    raster.fillPoly(s.outer,1);
+    s.holes.forEach(function(h){raster.fillPoly(h,0);});
+  });
+  if(o.holeC){
+    /* orelhinha da argola: disco + pescoço até a primeira letra.
+       Depois de engordar pelo contorno, sobra parede em volta do furo. */
+    raster.stampCapsule(o.holeC[0],o.holeC[1],o.holeC[0],o.holeC[1],o.discR);
+    if(o.neckTo)raster.stampCapsule(o.holeC[0],o.holeC[1],o.neckTo[0],o.neckTo[1],
+      Math.max(0.8,o.discR*0.72));
+  }
+  var F=null;
+  function computeField(){
+    F=raster.signedField(o.r+3.4+o.blur,o.blur);
+  }
+  computeField();
+  var minAreaCells=Math.max(20,1.2/(cell*cell));
+  function significant(iso){
+    var bin=new Uint8Array(W*H);
+    for(var i=0;i<W*H;i++)bin[i]=F[i]<=iso?1:0;
+    var lab=labelComponents(bin,W,H);
+    var sig=[];
+    lab.areas.forEach(function(a,id){if(a>=minAreaCells)sig.push(id);});
+    return {bin:bin,labels:lab.labels,areas:lab.areas,sig:sig};
+  }
+  /* peça única: se sobrar ilha (pingo do i, acento, segundo nome),
+     engorda um pouco o contorno; se ainda assim não unir, liga com
+     uma ponte fina escondida atrás das letras */
+  var iso=o.r,info=significant(iso);
+  while(info.sig.length>1&&iso<o.r+2.2){iso+=0.25;info=significant(iso);}
+  var bridges=0;
+  while(info.sig.length>1&&bridges<5){
+    bridges++;
+    var main=info.sig[0];
+    info.sig.forEach(function(id){if(info.areas[id]>info.areas[main])main=id;});
+    var other=info.sig.filter(function(id){return id!==main;})[0];
+    function boundary(id){
+      var pts=[];
+      for(var j=0;j<H;j++)for(var i=0;i<W;i++){
+        var idx=j*W+i;
+        if(info.labels[idx]!==id)continue;
+        if(i===0||j===0||i===W-1||j===H-1||
+           info.labels[idx-1]!==id||info.labels[idx+1]!==id||
+           info.labels[idx-W]!==id||info.labels[idx+W]!==id)
+          pts.push([x0+i*cell,y0+j*cell]);
+      }
+      var stride=Math.max(1,Math.ceil(pts.length/320)),out=[];
+      for(var k=0;k<pts.length;k+=stride)out.push(pts[k]);
+      return out;
+    }
+    var pa=boundary(main),pb=boundary(other),best=null,bestD=Infinity;
+    pa.forEach(function(a){pb.forEach(function(b){
+      var dx=a[0]-b[0],dy=a[1]-b[1],d=dx*dx+dy*dy;
+      if(d<bestD){bestD=d;best=[a,b];}
+    });});
+    if(!best)break;
+    raster.stampCapsule(best[0][0],best[0][1],best[1][0],best[1][1],1.15);
+    computeField();
+    iso=o.r;info=significant(iso);
+    while(info.sig.length>1&&iso<o.r+2.2){iso+=0.25;info=significant(iso);}
+  }
+  var loops=fieldLoops(F,W,H,x0,y0,cell,iso);
   loops=loops.filter(function(p){return Math.abs(signedArea(p))>=1.2;});
   loops.sort(function(a,b){return Math.abs(signedArea(b))-Math.abs(signedArea(a));});
   var kept=[];
@@ -3629,6 +3658,195 @@ function contourBase(tShapes,o){
   }).filter(function(p){return p.length>8;});
 }
 
+/* ---------- nome vazado (recortado atravessando a peça) ----------
+   O material é o que sobra da base depois de recortar as letras:
+   nos formatos clássicos, a placa menos o nome; no contornado/bolha,
+   a moldura em volta das letras (a faixa entre o desenho do nome e
+   o contorno engordado). Tudo é calculado no campo de distância:
+   G = max(campo da base, -campo das letras), e a borda da peça é a
+   linha G = 0 — assim letras sobrepostas das fontes cursivas, acentos
+   e o furo da argola se resolvem sem recorte de polígonos.
+   O miolo de letras como "o", "a" e "p" viraria uma ilha solta dentro
+   do recorte; como nos letreiros vazados (stencil), cada ilha é ligada
+   à peça por uma ponte fina de 1,2 mm cruzando o traço da letra. */
+function cutoutShapes(tShapes,spec){
+  var contourMode=!spec.outer;
+  var minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  function eat(poly){poly.forEach(function(p){
+    if(p[0]<minX)minX=p[0];if(p[0]>maxX)maxX=p[0];
+    if(p[1]<minY)minY=p[1];if(p[1]>maxY)maxY=p[1];
+  });}
+  tShapes.forEach(function(s){eat(s.outer);s.holes.forEach(eat);});
+  if(spec.outer)eat(spec.outer);
+  if(spec.holeC){
+    var hr0=contourMode?spec.discR:spec.holeR+1.8;
+    eat([[spec.holeC[0]-hr0,spec.holeC[1]-hr0],[spec.holeC[0]+hr0,spec.holeC[1]+hr0]]);
+  }
+  var bound=(contourMode?spec.r:0)+2.6;
+  var x0=minX-bound,y0=minY-bound;
+  var spanX=(maxX-minX)+2*bound,spanY=(maxY-minY)+2*bound;
+  var cell=Math.max(0.13,Math.max(spanX,spanY)/560);
+  while((spanX/cell)*(spanY/cell)>340000)cell*=1.15;
+  var W=Math.ceil(spanX/cell)+1,H=Math.ceil(spanY/cell)+1;
+
+  var text=makeRaster(x0,y0,cell,W,H);
+  tShapes.forEach(function(s){
+    text.fillPoly(s.outer,1);
+    s.holes.forEach(function(h){text.fillPoly(h,0);});
+  });
+  if(contourMode&&spec.holeC){
+    /* orelhinha da argola, igual à base contornada em relevo */
+    text.stampCapsule(spec.holeC[0],spec.holeC[1],spec.holeC[0],spec.holeC[1],spec.discR);
+    if(spec.neckTo)text.stampCapsule(spec.holeC[0],spec.holeC[1],
+      spec.neckTo[0],spec.neckTo[1],Math.max(0.8,spec.discR*0.72));
+  }
+  var Ft=text.signedField((contourMode?spec.r+2.2:0)+3.6,0.22);
+  var G=new Float32Array(W*H),Fb=null,i;
+  if(contourMode){
+    /* engorda a moldura até a silhueta virar uma peça só (pingo do i,
+       acento, dois nomes), como na base contornada em relevo; o
+       recorte das letras não muda */
+    var minSil=Math.max(20,1.2/(cell*cell)),iso=spec.r;
+    function silCount(level){
+      var bin=new Uint8Array(W*H);
+      for(var k=0;k<W*H;k++)bin[k]=Ft[k]<=level?1:0;
+      var lab=labelComponents(bin,W,H),n=0;
+      lab.areas.forEach(function(a){if(a>=minSil)n++;});
+      return n;
+    }
+    while(silCount(iso)>1&&iso<spec.r+2.2)iso+=0.25;
+    for(i=0;i<W*H;i++)G[i]=Math.max(Ft[i]-iso,-Ft[i]);
+  }else{
+    var base=makeRaster(x0,y0,cell,W,H);
+    base.fillPoly(spec.outer,1);
+    Fb=base.signedField(3.6,0.16);
+    for(i=0;i<W*H;i++)G[i]=Math.max(Fb[i],-Ft[i]);
+  }
+  /* furo da argola: círculo exato recortado do material */
+  function cutHole(){
+    if(!spec.holeC||!(spec.holeR>0))return;
+    var hx=spec.holeC[0],hy=spec.holeC[1],hr=spec.holeR;
+    var i1=Math.max(0,Math.floor((hx-hr-1-x0)/cell));
+    var i2=Math.min(W-1,Math.ceil((hx+hr+1-x0)/cell));
+    var j1=Math.max(0,Math.floor((hy-hr-1-y0)/cell));
+    var j2=Math.min(H-1,Math.ceil((hy+hr+1-y0)/cell));
+    for(var j=j1;j<=j2;j++)for(var ii=i1;ii<=i2;ii++){
+      var dx=x0+ii*cell-hx,dy=y0+j*cell-hy;
+      var v=hr-Math.sqrt(dx*dx+dy*dy);
+      if(v>G[j*W+ii])G[j*W+ii]=v;
+    }
+  }
+  cutHole();
+  /* carimba material no campo G ao longo de um segmento, sem vazar
+     para fora da placa nem tapar o furo da argola */
+  function stampMaterial(ax,ay,bx,by,half){
+    var dxs=bx-ax,dys=by-ay,len2=dxs*dxs+dys*dys;
+    var i1=Math.max(0,Math.floor((Math.min(ax,bx)-half-0.8-x0)/cell));
+    var i2=Math.min(W-1,Math.ceil((Math.max(ax,bx)+half+0.8-x0)/cell));
+    var j1=Math.max(0,Math.floor((Math.min(ay,by)-half-0.8-y0)/cell));
+    var j2=Math.min(H-1,Math.ceil((Math.max(ay,by)+half+0.8-y0)/cell));
+    for(var j=j1;j<=j2;j++)for(var ii=i1;ii<=i2;ii++){
+      var px=x0+ii*cell,py=y0+j*cell;
+      var t=len2>0?Math.max(0,Math.min(1,((px-ax)*dxs+(py-ay)*dys)/len2)):0;
+      var ex=px-(ax+t*dxs),ey=py-(ay+t*dys);
+      var v=Math.sqrt(ex*ex+ey*ey)-half;
+      if(Fb&&Fb[j*W+ii]>v)v=Fb[j*W+ii];
+      if(spec.holeC&&spec.holeR>0){
+        var hx2=px-spec.holeC[0],hy2=py-spec.holeC[1];
+        var hv=spec.holeR-Math.sqrt(hx2*hx2+hy2*hy2);
+        if(hv>v)v=hv;
+      }
+      if(v<G[j*W+ii])G[j*W+ii]=v;
+    }
+  }
+  /* pescoço da orelhinha da argola no contornado vazado: material
+     ligando o anel do furo à moldura da primeira letra (no relevo
+     esse pescoço é base sólida; aqui ele não pode ser recorte,
+     senão o furo abre para dentro da letra e a argola escapa) */
+  if(spec.neckMat)stampMaterial(spec.neckMat[0],spec.neckMat[1],
+    spec.neckMat[2],spec.neckMat[3],spec.neckMat[4]);
+
+  /* pontes do miolo: enquanto sobrar ilha de material separada da
+     peça, liga a maior delas com uma ponte de 1,2 mm pelo caminho
+     mais curto (atravessa o traço da letra no ponto mais fino) */
+  var minAreaCells=Math.max(10,0.3/(cell*cell));
+  function materialInfo(){
+    var bin=new Uint8Array(W*H);
+    for(var k=0;k<W*H;k++)bin[k]=G[k]<=0?1:0;
+    var lab=labelComponents(bin,W,H),sig=[],main=-1;
+    lab.areas.forEach(function(a,id){
+      if(a>=minAreaCells){sig.push(id);
+        if(main<0||a>lab.areas[main])main=id;}
+    });
+    return {labels:lab.labels,areas:lab.areas,sig:sig,main:main};
+  }
+  function boundaryPts(info,id){
+    var pts=[];
+    for(var j=0;j<H;j++)for(var ii=0;ii<W;ii++){
+      var idx=j*W+ii;
+      if(info.labels[idx]!==id)continue;
+      if(ii===0||j===0||ii===W-1||j===H-1||
+         info.labels[idx-1]!==id||info.labels[idx+1]!==id||
+         info.labels[idx-W]!==id||info.labels[idx+W]!==id)
+        pts.push([x0+ii*cell,y0+j*cell]);
+    }
+    var stride=Math.max(1,Math.ceil(pts.length/300)),out=[];
+    for(var k=0;k<pts.length;k+=stride)out.push(pts[k]);
+    return out;
+  }
+  var bridges=0,info=materialInfo();
+  while(info.sig.length>1&&bridges<14){
+    var other=-1;
+    info.sig.forEach(function(id){
+      if(id!==info.main&&(other<0||info.areas[id]>info.areas[other]))other=id;
+    });
+    if(other<0)break;
+    var pa=boundaryPts(info,info.main),pb=boundaryPts(info,other);
+    var best=null,bestD=Infinity;
+    pa.forEach(function(a){pb.forEach(function(b){
+      var dx=a[0]-b[0],dy=a[1]-b[1],d=dx*dx+dy*dy;
+      if(d<bestD){bestD=d;best=[a,b];}
+    });});
+    if(!best)break;
+    bridges++;
+    stampMaterial(best[0][0],best[0][1],best[1][0],best[1][1],0.6);
+    info=materialInfo();
+  }
+
+  var loops=fieldLoops(G,W,H,x0,y0,cell,0)
+    .filter(function(p){return Math.abs(signedArea(p))>=0.45;})
+    .map(function(p){
+      return decimate(chaikinClosed(simplifyClosed(p,cell*0.55),1),0.22);
+    })
+    .filter(function(p){return p.length>6&&Math.abs(signedArea(p))>=0.35;});
+  /* classifica pelo aninhamento: profundidade par = contorno externo
+     de uma parte da peça; ímpar = furo (o recorte da letra) da parte
+     que o contém. O miolo ligado por ponte é uma parte externa
+     dentro do furo da letra, com seus próprios furos. */
+  var shapes=[];
+  loops.forEach(function(p,i){
+    var depth=0;
+    loops.forEach(function(q,j){
+      if(i!==j&&pointInPoly(p[0],q))depth++;
+    });
+    p._depth=depth;
+    if(depth%2===0)shapes.push({outer:p,holes:[]});
+  });
+  loops.forEach(function(p){
+    if(p._depth%2!==1)return;
+    var best=null,bestArea=Infinity;
+    shapes.forEach(function(s){
+      if(pointInPoly(p[0],s.outer)){
+        var a=Math.abs(signedArea(s.outer));
+        if(a<bestArea){bestArea=a;best=s;}
+      }
+    });
+    if(best)best.holes.push(p);
+    else shapes.push({outer:p,holes:[]});
+  });
+  return {shapes:shapes,bridges:bridges};
+}
+
 /* ================= modelo do chaveiro ================= */
 function buildModel(font,name,o){
   var path=font.getPath(name,0,0,100);
@@ -3637,13 +3855,20 @@ function buildModel(font,name,o){
   if(!(bw>0&&bh>0))throw new Error("nome vazio");
   var contour=o.shape==="contour"||o.shape==="bubble";
   var oval=o.shape==="oval";
+  var cutout=o.mode==="cutout";
+  /* no vazado a peça é uma placa só: a espessura dela é a soma
+     base + relevo (no tamanho exato, a espessura total pedida) */
+  var plateT=o.baseT+o.relief;
   var r=contour?Math.max(1.2,o.contour||2.2):0;
   /* orelhinha do furo no contornado: disco que, depois de engordado
      pelo contorno, deixa parede de 1,8 mm em volta do furo */
   var discR=0,tabExtra=0;
+  /* no vazado o furo fica mais longe das letras: precisa sobrar
+     parede entre o furo e o recorte da primeira letra */
+  var holeOff=cutout?o.holeD/2+1.5:1.2;
   if(contour&&o.hole){
     discR=Math.max(0.9,o.holeD/2+1.8-r);
-    tabExtra=Math.max(0,1.2+discR+r-r);
+    tabExtra=Math.max(0,holeOff+discR);
   }
   var holeZone=o.hole?o.holeD+5:0;
   var baseW,baseH,scale,textX,textY,effPad=o.pad;
@@ -3705,37 +3930,63 @@ function buildModel(font,name,o){
     return {outer:tx(s.outer),holes:s.holes.map(tx)};
   });
 
-  var baseTris=[],shiftX=0,shiftY=0;
+  var baseTris=[],shiftX=0,shiftY=0,bridges=0;
   if(contour){
-    var holeC=o.hole?[textX-1.2,textY+bh*scale*0.52]:null;
-    var loops=contourBase(tShapes,{
-      r:r,blur:o.shape==="bubble"?1.5:0.45,
-      holeC:holeC,discR:discR,
-      neckTo:holeC?[textX+Math.min(5,bw*scale*0.12),holeC[1]]:null
-    });
-    if(!loops.length)throw new Error("contorno vazio");
-    var lx1=Infinity,ly1=Infinity,lx2=-Infinity,ly2=-Infinity;
-    loops.forEach(function(loop){
-      loop.forEach(function(p){
-        if(p[0]<lx1)lx1=p[0];if(p[0]>lx2)lx2=p[0];
-        if(p[1]<ly1)ly1=p[1];if(p[1]>ly2)ly2=p[1];
+    var holeC=o.hole?[textX-holeOff,textY+bh*scale*0.52]:null;
+    var neckTo=holeC?[textX+(cutout?1.2:Math.min(5,bw*scale*0.12)),holeC[1]]:null;
+    if(cutout){
+      var cs=cutoutShapes(tShapes,{r:r,holeC:holeC,discR:discR,neckTo:neckTo,
+        neckMat:holeC?[holeC[0],holeC[1],textX+0.4,holeC[1],1.6]:null,
+        holeR:o.hole?o.holeD/2:0});
+      bridges=cs.bridges;
+      if(!cs.shapes.length)throw new Error("vazado vazio");
+      var cx1=Infinity,cy1=Infinity,cx2=-Infinity,cy2=-Infinity;
+      cs.shapes.forEach(function(sh){
+        sh.outer.forEach(function(p){
+          if(p[0]<cx1)cx1=p[0];if(p[0]>cx2)cx2=p[0];
+          if(p[1]<cy1)cy1=p[1];if(p[1]>cy2)cy2=p[1];
+        });
+        extrude(sh,0,plateT,baseTris);
       });
-      var holes=holeC&&pointInPoly(holeC,loop)
-        ?[circlePts(holeC[0],holeC[1],o.holeD/2,36)]:[];
-      extrude({outer:loop,holes:holes},0,o.baseT,baseTris);
-    });
-    baseW=lx2-lx1; baseH=ly2-ly1; shiftX=-lx1; shiftY=-ly1;
+      baseW=cx2-cx1; baseH=cy2-cy1; shiftX=-cx1; shiftY=-cy1;
+    }else{
+      var loops=contourBase(tShapes,{
+        r:r,blur:o.shape==="bubble"?1.5:0.45,
+        holeC:holeC,discR:discR,neckTo:neckTo
+      });
+      if(!loops.length)throw new Error("contorno vazio");
+      var lx1=Infinity,ly1=Infinity,lx2=-Infinity,ly2=-Infinity;
+      loops.forEach(function(loop){
+        loop.forEach(function(p){
+          if(p[0]<lx1)lx1=p[0];if(p[0]>lx2)lx2=p[0];
+          if(p[1]<ly1)ly1=p[1];if(p[1]>ly2)ly2=p[1];
+        });
+        var holes=holeC&&pointInPoly(holeC,loop)
+          ?[circlePts(holeC[0],holeC[1],o.holeD/2,36)]:[];
+        extrude({outer:loop,holes:holes},0,o.baseT,baseTris);
+      });
+      baseW=lx2-lx1; baseH=ly2-ly1; shiftX=-lx1; shiftY=-ly1;
+    }
   }else{
     var radius=o.shape==="pill"?baseH/2:(o.shape==="tag"?2.2:Math.min(5,baseH/2));
     var outer=oval?ellipsePts(baseW/2,baseH/2,baseW/2,baseH/2,72)
       :(o.shape==="tag"?tagShape(0,0,baseW,baseH):roundedRect(0,0,baseW,baseH,radius));
-    var holes=[];
-    if(o.hole)holes.push(circlePts(effPad+o.holeD/2+1,baseH/2,o.holeD/2,36));
-    extrude({outer:outer,holes:holes},0,o.baseT,baseTris);
+    if(cutout){
+      var cs2=cutoutShapes(tShapes,{outer:outer,
+        holeC:o.hole?[effPad+o.holeD/2+1,baseH/2]:null,
+        holeR:o.hole?o.holeD/2:0});
+      bridges=cs2.bridges;
+      if(!cs2.shapes.length)throw new Error("vazado vazio");
+      cs2.shapes.forEach(function(sh){extrude(sh,0,plateT,baseTris);});
+    }else{
+      var holes=[];
+      if(o.hole)holes.push(circlePts(effPad+o.holeD/2+1,baseH/2,o.holeD/2,36));
+      extrude({outer:outer,holes:holes},0,o.baseT,baseTris);
+    }
   }
 
   var textTris=[];
-  tShapes.forEach(function(s,si){
+  if(!cutout)tShapes.forEach(function(s,si){
     /* degrau mínimo de altura entre letras sobrepostas, para as
        faces do topo não piscarem na prévia (0,0015 mm por letra,
        invisível na peça impressa) */
@@ -3743,7 +3994,7 @@ function buildModel(font,name,o){
     extrude({outer:s.outer,holes:s.holes},
       o.baseT-0.2+dz,o.baseT+o.relief+dz,textTris);
   });
-  if(o.frame&&!contour){
+  if(o.frame&&!contour&&!cutout){
     if(oval){
       extrude({outer:ellipsePts(baseW/2,baseH/2,baseW/2-1.3,baseH/2-1.3,72),
                holes:[ellipsePts(baseW/2,baseH/2,baseW/2-3.1,baseH/2-3.1,72)]},
@@ -3762,7 +4013,7 @@ function buildModel(font,name,o){
   }
   return {
     baseTris:baseTris,textTris:textTris,w:baseW,h:baseH,z:o.baseT+o.relief,
-    textH:bh*scale,
+    textH:bh*scale,bridges:bridges,mode:cutout?"cutout":"relief",
     vol:trisVolume(baseTris)+trisVolume(textTris)
   };
 }
@@ -3912,7 +4163,7 @@ function safeName(s){
 "use strict";
 /* ================= estado e elementos ================= */
 var $=function(id){return document.getElementById(id);};
-var state={fontId:"pacifico",shape:"contour",material:"PETG",model:null,font:null,printerId:"ender3-v3-se"};
+var state={fontId:"pacifico",shape:"contour",mode:"relief",material:"PETG",model:null,font:null,printerId:"ender3-v3-se"};
 /* mesa (largura x profundidade, mm) dos modelos mais comuns */
 var PRINTERS=[
   {id:"ender3-v3-se",brand:"Creality",name:"Ender-3 V3 SE",w:220,h:220,slicer:"Creality Print"},
@@ -3969,10 +4220,30 @@ function capacityInfo(pieceW,pieceH){
   best.usableW=usableW;best.usableH=usableH;
   return best;
 }
+/* guia de impressão conforme o modo: relevo pede pausa e troca de
+   cor; vazado imprime direto, numa cor só */
+function syncGuide(){
+  var p=currentPrinter(),o=readOpts(),cutout=state.mode==="cutout";
+  $("guideTitle").textContent=(cutout
+    ?"Como imprimir o vazado (":"Como imprimir em duas cores (")+printerLabel(p)+")";
+  var items=[
+    "Abra o arquivo no <b>"+p.slicer+"</b> (ou outro fatiador), camada de <b>0,2&nbsp;mm</b>."
+  ];
+  if(cutout){
+    items.push("Imprima <b>numa cor só, sem pausa</b>: o nome é o recorte que atravessa a peça, com <span class=\"mono\">"+fmt(o.baseT+o.relief)+" mm</span> de espessura.");
+    if(state.model&&state.model.bridges>0)
+      items.push("As <b>pontes finas</b> que cruzam algumas letras (como o, a e p) seguram o miolo no lugar — fazem parte do desenho vazado, não remova no fatiador.");
+    items.push("Se alguma letra sair fraca, aumente o tamanho da peça ou use uma fonte mais grossa (Redonda, Moderna ou Forte).");
+  }else{
+    items.push("Imprima a base na primeira cor até <span class=\"mono\">"+fmt(o.baseT)+" mm</span>.");
+    items.push("Pause no início da <b>camada <span class=\"mono\">"+(Math.round(o.baseT/0.2)+1)+"</span></b>, troque o filamento e continue: o nome sai na segunda cor.");
+    items.push("Com o <b>3MF</b>, as duas partes já vêm separadas e coloridas — é só conferir e fatiar.");
+  }
+  $("guideList").innerHTML=items.map(function(t){return "<li>"+t+"</li>";}).join("");
+}
 function updatePrinterUI(m){
   var cap=capacityInfo(m.w,m.h),p=cap.printer;
-  $("guideTitle").textContent="Como imprimir em duas cores ("+printerLabel(p)+")";
-  $("guideSlicer").textContent=p.slicer;
+  syncGuide();
   $("batchBedInfo").textContent=printerLabel(p)+" ("+fmt(p.w,0)+" × "+fmt(p.h,0)+" mm)";
   $("bedCaption").textContent=fmt(p.w,0)+" × "+fmt(p.h,0)+" mm";
   $("stCapacity").textContent=cap.count>0?cap.count+" un.":"não cabe";
@@ -4065,12 +4336,17 @@ function readOpts(){
     pad:clampNum($("rgPad")),
     contour:clampNum($("rgContour")),
     holeD:clampNum($("rgHole")),
-    hole:switchOn("swHole"), frame:switchOn("swFrame"),
-    shape:state.shape
+    hole:switchOn("swHole"),
+    frame:switchOn("swFrame")&&state.mode==="relief",
+    shape:state.shape, mode:state.mode
   };
   if(exact){
     var split=splitThickness(o.thickness);
     o.baseT=split.baseT; o.relief=split.relief;
+  }else if(o.mode==="cutout"){
+    /* no vazado sem tamanho exato, a espessura da peça é o campo
+       "Espessura da peça" (rgBase); não há relevo */
+    o.relief=0;
   }
   return o;
 }
@@ -4203,7 +4479,8 @@ function updateMesh(m){
     group.remove(child);
   }
   group.add(new THREE.Mesh(trisToGeometry(m.baseTris,m),baseMat));
-  group.add(new THREE.Mesh(trisToGeometry(m.textTris,m),textMat));
+  if(m.textTris.length)
+    group.add(new THREE.Mesh(trisToGeometry(m.textTris,m),textMat));
   fitCamera();
 }
 
@@ -4238,7 +4515,7 @@ function updateMeasures(m,o){
   var density=state.material==="PETG"?1.27:1.24;
   var grams=m.vol*density/1000*0.62;
   var mins=Math.max(5,Math.round(m.vol*0.62/130/5)*5);
-  state.est={grams:grams,mins:mins,
+  state.est={grams:grams,mins:mins,mode:o.mode,
     baseGrams:trisVolume(m.baseTris)*density/1000*0.62,
     textGrams:trisVolume(m.textTris)*density/1000*0.62};
   $("stWeight").textContent="≈ "+fmtGrams(grams);
@@ -4249,11 +4526,16 @@ function updateMeasures(m,o){
   state.est.bedMins=bedEst?bedEst.mins:null;
   state.est.bedGrams=bedEst?bedEst.grams:null;
   syncBatchCount();
-  $("guideBase").textContent=fmt(o.baseT)+" mm";
-  $("guideLayer").textContent=String(Math.round(o.baseT/0.2)+1);
+  syncGuide();
   var warn=$("sizeWarn");
   if(o.exact&&o.hole&&!isContourShape()&&o.width<o.holeD+7){
     warn.textContent="A largura de "+fmt(o.width,0)+" mm é apertada para um furo de "+fmt(o.holeD)+" mm: aumente a largura ou diminua o furo.";
+    warn.classList.add("show");
+  }else if(o.mode==="cutout"&&m.textH<10){
+    warn.textContent="Nesse tamanho as letras vazadas ficam com só "+fmt(m.textH)+" mm de altura: o recorte pode sair fraco ou fechar na impressão. Aumente o comprimento ou a largura, encurte o nome ou use uma fonte mais grossa.";
+    warn.classList.add("show");
+  }else if(o.mode==="cutout"&&isContourShape()&&o.contour<1.8){
+    warn.textContent="A moldura do vazado está com "+fmt(o.contour)+" mm e pode ficar frágil. Aumente o contorno em volta das letras para 1,8 mm ou mais.";
     warn.classList.add("show");
   }else if(o.exact&&m.textH<8){
     warn.textContent="Nesse tamanho as letras ficam com só "+fmt(m.textH)+" mm de altura e podem sair fracas na impressão. Aumente o comprimento ou a largura, ou encurte o nome.";
@@ -4402,12 +4684,23 @@ var MEASURE_IDS=["numLength","numWidth","numThick","rgHeight","rgBase","rgRelief
 function isContourShape(){return state.shape==="contour"||state.shape==="bubble";}
 function syncMeasureUI(){
   var exact=switchOn("swExact"),contour=isContourShape();
+  var cutout=state.mode==="cutout";
   $("exactFields").style.display=exact?"":"none";
   $("autoFields").style.display=exact?"none":"";
   $("holeRow").style.display=switchOn("swHole")?"":"none";
   $("contourRow").style.display=contour?"":"none";
   $("padRow").style.display=contour?"none":"";
-  $("frameRow").style.display=contour?"none":"";
+  $("frameRow").style.display=(contour||cutout)?"none":"";
+  $("reliefRow").style.display=cutout?"none":"";
+  $("baseLabel").textContent=cutout?"Espessura da peça":"Espessura da base";
+  $("baseDesc").textContent=cutout
+    ?"Grossura da placa vazada, numa cor só":"Parte da primeira cor";
+  $("contourDesc").textContent=cutout
+    ?"Largura da moldura que sobra ao redor do nome recortado"
+    :"Largura da base colorida ao redor do nome";
+  $("thickDesc").textContent=cutout
+    ?"Grossura da placa vazada, no máximo 3 mm"
+    :"Base + relevo do nome, no máximo 3 mm";
   var len=clampNum($("numLength")),wid=clampNum($("numWidth")),thick=clampNum($("numThick"));
   $("hintLength").textContent=fmt(len/10)+(contour?" cm de comprimento máximo":" cm de ponta a ponta");
   $("hintWidth").textContent=fmt(wid/10)+(contour?" cm de altura máxima":" cm de altura da peça");
@@ -4419,8 +4712,10 @@ function syncMeasureUI(){
     ? "No estilo contornado a base segue as letras: a peça fica <b>dentro de "+
       fmt(len/10)+" × "+fmt(wid/10)+" cm</b> e o tamanho final da silhueta aparece na prévia. "
     : "Peça final: <b>"+fmt(len/10)+" × "+fmt(wid/10)+" cm</b> ("+fmt(len,0)+" × "+fmt(wid,0)+" mm), ")+
-    "espessura de <b>"+fmt(thick)+" mm</b> — base de "+fmt(split.baseT)+" mm + relevo de "+
-    fmt(split.relief)+" mm. Pause na <b>camada "+(Math.round(split.baseT/0.2)+1)+"</b> para trocar a cor.";
+    (cutout
+      ? "espessura de <b>"+fmt(thick)+" mm</b>, numa cor só e sem pausa: o nome é o recorte que atravessa a peça."
+      : "espessura de <b>"+fmt(thick)+" mm</b> — base de "+fmt(split.baseT)+" mm + relevo de "+
+        fmt(split.relief)+" mm. Pause na <b>camada "+(Math.round(split.baseT/0.2)+1)+"</b> para trocar a cor.");
   /* no tamanho exato (formatos clássicos) as medidas finais são os
      próprios campos: mostra selo, tamanho e mesa na hora. No
      contornado quem manda é a silhueta, então espera o modelo. */
@@ -4489,18 +4784,46 @@ function wireControls(){
     formatMeasure($("rgContour"));
     syncMeasureUI();rebuild();
   });
+  segWire("modeSeg","mode",function(v){
+    state.mode=v;
+    syncModeUI();syncMeasureUI();rebuild();
+  });
   segWire("matSeg","mat",function(v){state.material=v;rebuild();});
   $("colBase").addEventListener("input",syncColors);
   $("colText").addEventListener("input",syncColors);
   $("batchInput").addEventListener("input",syncBatchCount);
   MEASURE_IDS.forEach(function(id){formatMeasure($(id));});
+  syncModeUI();
   syncMeasureUI();syncBatchCount();
+}
+/* o que muda na tela entre relevo (duas cores) e vazado (uma cor):
+   cores, botões de download e o guia de impressão */
+function syncModeUI(){
+  var cutout=state.mode==="cutout";
+  $("colorsSub").textContent=cutout
+    ?"O vazado imprime numa cor só: escolha a cor da peça. No 3MF ela já vai aplicada."
+    :"A primeira cor é a base; a segunda é o nome. No 3MF elas já vão aplicadas.";
+  $("colBaseTxt").textContent=cutout?"Cor da peça":"Base";
+  $("colBase").setAttribute("aria-label",cutout?"Cor da peça":"Cor da base");
+  $("colTextLabel").style.display=cutout?"none":"";
+  $("colorPickers").classList.toggle("single",cutout);
+  $("dl3mf").innerHTML=cutout
+    ?"⬇&nbsp; Baixar 3MF (uma cor)":"⬇&nbsp; Baixar 3MF (duas cores)";
+  $("dlStlZip").style.display=cutout?"none":"";
+  $("dlRow").classList.toggle("single",cutout);
+  $("dlNote").innerHTML=cutout
+    ?"<b>3MF</b> já vem com a cor da peça aplicada e centrado na mesa da sua impressora. <b>STL único</b> é a mesma peça, para qualquer fatiador — nos dois casos imprime direto, sem pausa nem troca de filamento."
+    :"<b>3MF</b> é o formato que você tinha esquecido: guarda base e nome como peças separadas, cada uma com sua cor. <b>STL único</b> serve para imprimir com a pausa e troca de filamento. <b>STLs separados</b> são para quem prefere montar as cores no fatiador.";
+  syncGuide();
 }
 
 /* ================= downloads ================= */
 function centeredParts(m){
   var p=currentPrinter();
   var dx=p.w/2-m.w/2,dy=p.h/2-m.h/2;
+  if(m.mode==="cutout")
+    return [{name:"Chaveiro vazado",color:$("colBase").value,
+      tris:offsetTris(m.baseTris,dx,dy)}];
   return [
     {name:"Base",color:$("colBase").value,tris:offsetTris(m.baseTris,dx,dy)},
     {name:"Nome",color:$("colText").value,tris:offsetTris(m.textTris,dx,dy)}
@@ -4520,7 +4843,9 @@ function wireDownloads(){
     var done=busy(this,"Gerando o 3MF…");
     threeMfBlob(centeredParts(state.model)).then(function(blob){
       downloadBlob(blob,"chaveiro-"+safeName(currentName())+".3mf");
-      setStatus("dlStatus","3MF baixado: base e nome separados, já coloridos e centrados na mesa da "+printerLabel(currentPrinter())+".");
+      setStatus("dlStatus",state.model.mode==="cutout"
+        ?"3MF baixado: peça vazada numa cor só, já colorida e centrada na mesa da "+printerLabel(currentPrinter())+"."
+        :"3MF baixado: base e nome separados, já coloridos e centrados na mesa da "+printerLabel(currentPrinter())+".");
     }).catch(function(){setStatus("dlStatus","Algo falhou ao gerar o 3MF. Tente de novo.",true);})
       .then(done,done);
   });
@@ -4529,7 +4854,9 @@ function wireDownloads(){
     var m=state.model;
     downloadBlob(stlBlob(m.baseTris.concat(m.textTris)),
       "chaveiro-"+safeName(currentName())+".stl");
-    setStatus("dlStatus","STL único baixado. Pause na camada "+$("guideLayer").textContent+" para trocar a cor.");
+    setStatus("dlStatus",m.mode==="cutout"
+      ?"STL baixado: imprime direto, numa cor só, sem pausa."
+      :"STL único baixado. Pause na camada "+(Math.round(readOpts().baseT/0.2)+1)+" para trocar a cor.");
   });
   $("dlStlZip").addEventListener("click",function(){
     if(!state.model){awaitingModel();return;}
@@ -4634,10 +4961,12 @@ function batchPlate(btn){
       baseTris=baseTris.concat(offsetTris(rot(p.model.baseTris,p.model),p.dx+ox,p.dy+oy));
       textTris=textTris.concat(offsetTris(rot(p.model.textTris,p.model),p.dx+ox,p.dy+oy));
     });
-    return threeMfBlob([
-      {name:"Bases",color:$("colBase").value,tris:baseTris},
-      {name:"Nomes",color:$("colText").value,tris:textTris}
-    ]).then(function(blob){
+    var cutout=items[0].model.mode==="cutout";
+    return threeMfBlob(cutout
+      ?[{name:"Chaveiros vazados",color:$("colBase").value,tris:baseTris}]
+      :[{name:"Bases",color:$("colBase").value,tris:baseTris},
+        {name:"Nomes",color:$("colText").value,tris:textTris}]
+    ).then(function(blob){
       downloadBlob(blob,"mesa-chaveiros-"+names.length+"-nomes.3mf");
       if(usedH>maxH||usedW>maxW){
         setStatus("batchStatus","Mesa gerada, mas os "+names.length+" chaveiros não cabem de uma vez na "+
@@ -4645,7 +4974,9 @@ function batchPlate(btn){
           " por vez: divida em mais mesas ou reduza o tamanho dos chaveiros.",true);
       }else{
         setStatus("batchStatus","Mesa baixada: "+names.length+" chaveiros arranjados em "+fmt(usedW,0)+" × "+fmt(usedH,0)+
-          " mm na mesa da "+printerLabel(bed)+", uma pausa só para trocar a cor de todos.");
+          " mm na mesa da "+printerLabel(bed)+(cutout
+            ?", numa cor só e sem pausa."
+            :", uma pausa só para trocar a cor de todos."));
       }
     });
   }).catch(function(){
@@ -4795,13 +5126,15 @@ function pullFromGenerator(){
     return false;
   }
   var est=state.est;
-  pcColors=2;
+  var cutout=est.mode==="cutout";
+  pcColors=cutout?1:2;
   document.querySelectorAll("#pcColorSeg button").forEach(function(b){
-    b.setAttribute("aria-pressed",b.dataset.colors==="2"?"true":"false");
+    b.setAttribute("aria-pressed",
+      b.dataset.colors===String(pcColors)?"true":"false");
   });
   syncPcColors();
   pcSet("pcGrams1",est.baseGrams);
-  pcSet("pcGrams2",est.textGrams);
+  pcSet("pcGrams2",cutout?0:est.textGrams);
   var batch=batchNames().length;
   var qty=batch>0?batch:(est.capacity>0?est.capacity:Math.round(pcNum("pcQty")));
   pcSet("pcQty",qty);
@@ -4813,11 +5146,15 @@ function pullFromGenerator(){
   $("pcDot1").style.background=$("colBase").value;
   $("pcDot2").style.background=$("colText").value;
   $("pcPullNote").textContent=
-    "Puxado do gerador: “"+currentName()+"” de "+fmt(state.model.w,0)+" × "+fmt(state.model.h,0)+
-    " mm em "+state.material+" — base ≈ "+fmt(est.baseGrams,2)+" g + nome ≈ "+fmt(est.textGrams,2)+
-    " g por peça"+(est.capacity>0?", "+est.capacity+" un. por mesa na "+printerLabel(currentPrinter()):"")+
+    "Puxado do gerador: “"+currentName()+"”"+(cutout?" vazado":"")+" de "+
+    fmt(state.model.w,0)+" × "+fmt(state.model.h,0)+
+    " mm em "+state.material+(cutout
+      ?" — ≈ "+fmt(est.baseGrams,2)+" g por peça, numa cor só"
+      :" — base ≈ "+fmt(est.baseGrams,2)+" g + nome ≈ "+fmt(est.textGrams,2)+" g por peça")+
+    (est.capacity>0?", "+est.capacity+" un. por mesa na "+printerLabel(currentPrinter()):"")+
     (batch>0?", quantidade da sua lista de nomes ("+batch+")":"")+
-    ". Confira o preço do quilo de cada cor.";
+    (cutout?". Confira o preço do quilo do filamento."
+           :". Confira o preço do quilo de cada cor.");
   calcPricing();
   return true;
 }
